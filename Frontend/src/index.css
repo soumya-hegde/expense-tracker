@@ -1,0 +1,228 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --panel-bg: rgba(255, 255, 255, 0.86);
+  --hero-a: #0f766e;
+  --hero-b: #1d4ed8;
+}
+
+body {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1200px 500px at -10% -15%, #99f6e4 0%, rgba(153, 246, 228, 0) 55%),
+    radial-gradient(1000px 500px at 110% -10%, #bfdbfe 0%, rgba(191, 219, 254, 0) 52%),
+    #f8fafc;
+}
+
+.expense-dashboard {
+  animation: rise-in 420ms ease-out;
+}
+
+.dashboard-hero {
+  position: relative;
+  background: linear-gradient(120deg, var(--hero-a) 0%, #0f766e 35%, var(--hero-b) 100%);
+}
+
+.dashboard-hero-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.dashboard-hero-orb-a {
+  width: 220px;
+  height: 220px;
+  right: -60px;
+  top: -80px;
+  background: rgba(255, 255, 255, 0.16);
+  animation: float-a 7s ease-in-out infinite;
+}
+
+.dashboard-hero-orb-b {
+  width: 180px;
+  height: 180px;
+  left: -60px;
+  bottom: -80px;
+  background: rgba(255, 255, 255, 0.12);
+  animation: float-b 6.5s ease-in-out infinite;
+}
+
+.dashboard-chip {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.12);
+  color: #e2e8f0;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.dashboard-stat-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+
+.dashboard-stat-card p {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.dashboard-stat-card h2 {
+  margin-top: 6px;
+  color: var(--ink-900);
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  font-weight: 800;
+}
+
+.dashboard-panel {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: var(--panel-bg);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-700);
+}
+
+.dashboard-field input,
+.dashboard-field select,
+.dashboard-field textarea,
+.dashboard-inline-input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--ink-900);
+  font-size: 14px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.dashboard-field input:focus,
+.dashboard-field select:focus,
+.dashboard-field textarea:focus,
+.dashboard-inline-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.dashboard-upload {
+  border: 1px dashed #94a3b8;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.dashboard-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.dashboard-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.dashboard-btn-primary {
+  background: #1d4ed8;
+}
+
+.dashboard-btn-success {
+  background: #0f766e;
+}
+
+.dashboard-btn-ink {
+  background: #0f172a;
+}
+
+.dashboard-txn-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 10px 12px;
+}
+
+.dashboard-mini-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 9px 11px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.dashboard-mini-stat strong {
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-chip {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .dashboard-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
